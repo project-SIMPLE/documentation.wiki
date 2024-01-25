@@ -26,3 +26,14 @@ Open the script file WebSocketConnector in Assets/Scripts/Gama Provider/Connecti
 
 ```
 You can now push on the "Play" button of Unity. 
+
+### With the headset and Without the middleware
+Open the script file WebSocketConnector in Assets/Scripts/Gama Provider/Connection. Set DesktopMode to false, and UseMiddleWare to false.
+
+```
+ protected bool DesktopMode = false;
+ protected bool UseMiddlewareDM = false; //only for Desktop mode
+
+```
+Open the 3 Scenes (Startup Menu, IP Menu and Main Scene) and connect the headset to the computer (and authorize the connection).
+In the File Menu, choose "Build Setting". In this panel, select "Android" then click on "Switch platform". In the "Scene in Build" panel, be sure to have the three Scene (first, Startup Scene, then IP Menu and at last, Main Scene). Then, click on Build and Run.   
