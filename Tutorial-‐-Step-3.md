@@ -62,8 +62,19 @@ We're going to add an action to block a specific road (based on its name) in the
 		}
 	}
 ```
-### Modification of the Unity game
+### Modification of the Unity project
+The first step is to extend the ray interaction distance. 
+Inspect "GodViewPlayer/XR Origin (XR Rig)/Camera Offset/Right Controller/Ray Interactor", then set the "Max Raycast Distance" (in "XR Ray Interactor/Raycast Configuration") to 500 and in "XR Interactor Line Visual" uncheck "Override Line Length".
 
+The second step is to specify what will happen when the player points the ray at a route and selects it.
+Open the script Assets/Gama Provider/SimulationManager. In this script, 3 functions control the XR-interaction: HoverEnterInteraction, HoverExitInteraction and SelectInteraction. 
+
+HoverEnterInteraction specifies what happens when the player passes over an object that can be interacted with. In the example given by default in the code, the object changes color to blue. 
+
+HoverExitInteraction specifies what happens when the player is no longer in contact with an object that can be interacted with. In the example given by default in the code, the object changes color and reverts to gray if not selected, or red otherwise. 
+
+SelectInteraction specifies what happens when the player selects an object (by default using the controller's second trigger - the white button along the handle). In the default example, if it's an object with the "interactable" tag, Unity triggers a GAMA action ("update_hotspot") which takes the name of the selected object as an argument. Note that to prevent the player from pressing several times on the object too quickly, a timer is used to prevent a second action before "timeWithoutInteraction" seconds (set to 1s by default). For our tutorial, we'll just modify the name of the action to be called: instead of "update_hotspot", we'll call the "block_road" action we've just defined in the unity Linker (GAMA model). 
 
 ### Other types of interactions
+
 
