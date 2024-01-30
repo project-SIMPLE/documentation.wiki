@@ -4,8 +4,8 @@ This tutorial shows how to build a complete virtual environment with interaction
 
 
 # Requirements
-* GAMA: unity plugin for GAMA
-* Unity: GAMA package for Unity
+* GAMA: [Unity Plugin for GAMA](https://github.com/project-SIMPLE/gaml.extension.unity/blob/main/README.md#installation)
+* Unity: [GAMA package for Unity](https://github.com/project-SIMPLE/simple.template.unity)
 
 # Steps
 1. [Generation of the basic GAMA model](https://github.com/project-SIMPLE/documentation/wiki/Tutorial-%E2%80%90-Step-1)
