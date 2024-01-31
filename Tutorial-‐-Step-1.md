@@ -6,7 +6,8 @@ Create a new GAMA project, then copy inside in this project the folders "models"
 
 ## Generation of the VR model
 Open the "Traffic and Pollution.gaml" model in the editor, then, select in the "Unity VR" menu "Model to VR". A Wizard should open. :warning: The "Unity VR" menu only appears if you have the mouse cursor in the text editor of the model. 
-![qs1](./images/MenuVR)
+
+![qs1](https://github.com/project-SIMPLE/gaml.extension.unity/blob/main/images/MenuVR.png?raw=true)
 
 ### Page 1 - Define the general information to define the VR experiment
 #### Minimum duration of a cycle (in s)  
