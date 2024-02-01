@@ -22,6 +22,11 @@ In the main scene, inspect the “Game Manager” in “Managers”. In the Simu
 
 An important point to note concerns the tags used in the model, particularly those sent with the geometries: these must have already been defined in the Unity project. To define a new tag, just inspect any game object in the scene, then in "Tag", select "Add Tag". Then click on the "+" at the end of the tag list and define the new tag. 
 
+<img src="https://github.com/project-SIMPLE/simple.template.unity/blob/main/ReadmeRes/TutorialAddTag1.png?raw=true" alt="TutorialAddTag1" width="600"/>
+
+<img src="https://github.com/project-SIMPLE/simple.template.unity/blob/main/ReadmeRes/TutorialAddTag2.png?raw=true" alt="TutorialAddTag2" width="600"/>
+
+
 ## Debug Overlay
 By default, the main scene includes a game object called "Debug Overlay", which displays all messages written in the C# script (with the command Debug.Log("my message") ;). In this tutorial, we won't be using it, so you can either remove the "Debug Overlay" game object from the scene, or disable it by unchecking it in the inspector (when you select "Debug Overlay" in the scene, uncheck the box to the left of "Debug Overlay" in the inspector). If you still wish to use it, you must define  for the game object "Debug Overlay" (in the Inspector), the rendering camera: drag the "GodViewPlayer/XR Origin (XR Rig)/Camera Offset/Main Camera" component into this attribute. 
 
