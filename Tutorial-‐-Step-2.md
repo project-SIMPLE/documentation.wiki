@@ -22,9 +22,9 @@ In the main scene, inspect the “Game Manager” in “Managers”. In the Simu
 
 An important point to note concerns the tags used in the model, particularly those sent with the geometries: these must have already been defined in the Unity project. To define a new tag, just inspect any game object in the scene, then in "Tag", select "Add Tag". Then click on the "+" at the end of the tag list and define the new tag. 
 
-<img src="https://github.com/project-SIMPLE/simple.template.unity/blob/main/ReadmeRes/TutorialAddTag1.png?raw=true" alt="TutorialAddTag1" width="600"/>
+<img src="https://github.com/project-SIMPLE/simple.template.unity/blob/main/ReadmeRes/TutorialAddTag1.png?raw=true" alt="TutorialAddTag1" width="1000"/>
 
-<img src="https://github.com/project-SIMPLE/simple.template.unity/blob/main/ReadmeRes/TutorialAddTag2.png?raw=true" alt="TutorialAddTag2" width="600"/>
+<img src="https://github.com/project-SIMPLE/simple.template.unity/blob/main/ReadmeRes/TutorialAddTag2.png?raw=true" alt="TutorialAddTag2" width="1000"/>
 
 
 ## Debug Overlay
