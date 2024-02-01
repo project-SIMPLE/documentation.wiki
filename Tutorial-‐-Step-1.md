@@ -105,3 +105,5 @@ In this tutorial, we'll set it to **#red**.
 
 ### Finalizing
 You can then click on finish to generate a new file: "traffic_model_VR.gaml", which will be used to launch the VR version of the model (experiment vr_xp). If the experiment does not appear, simply close the file and reopen it for GAMA to validate the file. 
+
+<img src="https://github.com/project-SIMPLE/gaml.extension.unity/blob/main/images/ModelCreated.png?raw=true" alt="ModelCreated" width="600"/>
