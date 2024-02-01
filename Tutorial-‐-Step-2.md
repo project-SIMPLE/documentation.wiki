@@ -28,7 +28,7 @@ By default, the main scene includes a game object called "Debug Overlay", which 
 
 <img src="https://github.com/project-SIMPLE/simple.template.unity/blob/main/ReadmeRes/TutorialDebugOverlay.png?raw=true" alt="TutorialDebugOverlay" width="800"/>
 
-##GodViewPlayer
+## GodViewPlayer
 In this tutorial, we'll be using the GodViewPlayer game object to represent the player, which allows the player to move horizontally with the right joystick and vertically with the left. The first thing we'll do is define the player's initial vertical location. To do this, inspect the GodViewPlayer game object and change the position Y value to 200. We'll also change the movement speed to make it faster. In "GodViewPlayer/XR Origin (XR Rig)", set the "Move Vertical" script speed to 10 and the "Move Horizontal" script speed to 20 and the rotation speed to 10. 
 
 <img src="https://github.com/project-SIMPLE/simple.template.unity/blob/main/ReadmeRes/TutorialGodViewPlayer.png?raw=true" alt="TutorialGodViewPlayer" width="800"/>
