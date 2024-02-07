@@ -44,26 +44,16 @@ The model can be launched in different ways: from a headset/directly from unity 
 We will see in the following two ways to launch the game: from Unity in play mode; from a VR headset. In all cases it will be necessary to launch the simulation from GAMA before, i.e. start the "vr_xp" experiment of model "traffic_model-VR.gaml". 
 
 ### Without the headset (debug mode) and Without the middleware
-Open the script file WebSocketConnector in Assets/Scripts/Gama Provider/Connection. Set DesktopMode to true, and UseMiddleWare to false.
+Inspect the "Managers/Connection Manager" from the "Main Scene" and check the box "Desktop Mode".
 
-```
- protected bool DesktopMode = true;
- protected bool UseMiddlewareDM = false; //only for Desktop mode
 
-```
-
-<img src="https://github.com/project-SIMPLE/simple.template.unity/blob/main/ReadmeRes/TutorialDesktopMode.png?raw=true" alt="TutorialDesktopMode" width="1000"/>
+<img src="https://github.com/project-SIMPLE/simple.template.unity/blob/main/ReadmeRes/ConnectionManager.png?raw=true" alt="ConnectionManager" width="600"/>
 
 You can now push on the "Play" button of Unity. 
 
 ### With the headset and Without the middleware
-Open the script file WebSocketConnector in Assets/Scripts/Gama Provider/Connection. Set DesktopMode to false, and UseMiddleWare to false.
+Inspect the "Managers/Connection Manager" from the "Main Scene" and uncheck the box "Desktop Mode".
 
-```
- protected bool DesktopMode = false;
- protected bool UseMiddlewareDM = false; //only for Desktop mode
-
-```
 Open the 3 Scenes (Startup Menu, IP Menu and Main Scene) and connect the headset to the computer (and authorize the connection).
 In the File Menu, choose "Build Setting". In this panel, select "Android" then click on "Switch platform". In the "Scene in Build" panel, be sure to have the three Scene (first, Startup Scene, then IP Menu and at last, Main Scene). Then, click on Build and Run.   
 
