@@ -47,7 +47,7 @@ We will see in the following two ways to launch the game: from Unity in play mod
 Inspect the "Managers/Connection Manager" from the "Main Scene" and check the box "Desktop Mode".
 
 
-<img src="https://github.com/project-SIMPLE/simple.template.unity/blob/main/ReadmeRes/ConnectionManager.png?raw=true" alt="ConnectionManager" width="600"/>
+<img src="https://github.com/project-SIMPLE/simple.template.unity/blob/main/ReadmeRes/ConnectionManager.png?raw=true" alt="ConnectionManager" width="1000"/>
 
 You can now push on the "Play" button of Unity. 
 
