@@ -9,15 +9,8 @@ First, we will modify the "Traffic and Pollution.gaml" file to integrate the not
 In the road species, we will add a boolean blocked attribute (initial value: false), and change the color of blocked road from white to red.
 
 ```
-//Species to represent the roads
 species road {
-//Capacity of the road considering its perimeter
-	float capacity <- 1 + shape.perimeter / 30;
-	//Number of people on the road
-	int nb_people <- 0 update: length(people at_distance 1);
-	//Speed coefficient computed using the number of people on the road and the capicity of the road
-	float speed_coeff <- 1.0 update: exp(-nb_people / capacity) min: 0.1;
-	int buffer <- 10;
+	...
 	
 	bool blocked <- false;
 
@@ -29,7 +22,7 @@ species road {
 
 ```
 
-<img src="https://github.com/project-SIMPLE/simple.template.unity/blob/main/ReadmeRes/TutorialGAMARoad.png?raw=true" alt="TutorialGAMARoad" width="800"/>
+<img src="https://github.com/project-SIMPLE/simple.template.unity/blob/2024-06/ReadmeRes/TutorialGAMARoad.png?raw=true" alt="TutorialGAMARoad" width="800"/>
 
 We will then modify the reflex update_road_speed of the global section to take into account the fact that speed on a blocked road will be close to 0.
 
@@ -42,6 +35,12 @@ reflex update_road_speed {
 
 ```
 <img src="https://github.com/project-SIMPLE/simple.template.unity/blob/main/ReadmeRes/TutorialGAMAGlobal.png?raw=true" alt="TutorialGAMAGlobal" width="800"/>
+
+
+Finally, we will modify the "carte" display to be able to see the change for the display of roads. For that, just change the line "species road refresh: false;" by "species road refresh: true;".
+
+<img src="https://github.com/project-SIMPLE/simple.template.unity/blob/main/ReadmeRes/TutorialGAMADisplay.png?raw=true" alt="TutorialGAMADisplay" width="800"/>
+
 
 #### traffic_model-VR.gaml
 We're going to add an action to block a specific road (based on its name) in the Unity Linker species. In order to make a direct link between roads and their names, we've defined a map called "roads" that allows you to obtain the right road directly from a road name. This action will be called directly from Unity. If the route is not null, if the route is already blocked, the action will unblock it, and block it otherwise. 
@@ -65,7 +64,7 @@ We're going to add an action to block a specific road (based on its name) in the
 	}
 ```
 
-<img src="https://github.com/project-SIMPLE/simple.template.unity/blob/main/ReadmeRes/TutorialGAMAUnityLinker.png?raw=true" alt="TutorialGAMAUnityLinker" width="800"/>
+<img src="https://github.com/project-SIMPLE/simple.template.unity/blob/2024-06/ReadmeRes/TutorialGAMAUnityLinker.png?raw=true" alt="TutorialGAMAUnityLinker" width="800"/>
 
 ### Modification of the Unity project
 The first step is to extend the ray interaction distance. 
@@ -76,11 +75,11 @@ Inspect "GodViewPlayer/XR Origin (XR Rig)/Camera Offset/Right Controller/Ray Int
 The second step is to specify what will happen when the player points the ray at a route and selects it.
 Open the script Assets/Gama Provider/SimulationManager. In this script, 3 functions control the XR-interaction: HoverEnterInteraction, HoverExitInteraction and SelectInteraction. 
 
-HoverEnterInteraction specifies what happens when the player passes over an object that can be interacted with. In the example given by default in the code, the object changes color to blue. 
+HoverEnterInteraction specifies what happens when the player passes over an object that can be interacted with. In the example given by default in the code, the object changes color to blue. We modify the code to just take into object with the tag "road".
 
-HoverExitInteraction specifies what happens when the player is no longer in contact with an object that can be interacted with. In the example given by default in the code, the object changes color and reverts to gray if not selected, or red otherwise. 
+HoverExitInteraction specifies what happens when the player is no longer in contact with an object that can be interacted with. In the example given by default in the code, the object changes color and reverts to gray if not selected, or red otherwise.  We modify the code to just take into object with the tag "road".
 
-SelectInteraction specifies what happens when the player selects an object (by default using the controller's second trigger - the white button along the handle). In the default example, if it's an object with the "interactable" tag, Unity triggers a GAMA action ("update_hotspot") which takes the name of the selected object as an argument and change the color of the object to red. Note that to prevent the player from pressing several times on the object too quickly, a timer is used to prevent a second action before "timeWithoutInteraction" seconds (set to 1s by default). For our tutorial, we'll just modify the name of the action to be called: instead of "update_hotspot", we'll call the "block_road" action we've just defined in the unity Linker (GAMA model). 
+SelectInteraction specifies what happens when the player selects an object (by default using the controller's second trigger - the white button along the handle). In the default example, if it's an object with the "interactable" tag, Unity triggers a GAMA action ("update_hotspot") which takes the name of the selected object as an argument and change the color of the object to red. Note that to prevent the player from pressing several times on the object too quickly, a timer is used to prevent a second action before "timeWithoutInteraction" seconds (set to 1s by default). For our tutorial, we'll just modify the name of the action to be called: instead of "update_hotspot", we'll call the "block_road" action we've just defined in the unity Linker (GAMA model) and we will consider only the tag "road". 
 
 
 <img src="https://github.com/project-SIMPLE/simple.template.unity/blob/main/ReadmeRes/TutorialSelectInteraction.png?raw=true" alt="TutorialSelectInteraction" width="800"/>
