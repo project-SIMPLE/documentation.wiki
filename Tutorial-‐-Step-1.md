@@ -41,23 +41,42 @@ In this tutorial, we don't want to have the `carte` display, so it **must be che
 
 <img src="https://github.com/project-SIMPLE/gaml.extension.unity/blob/main/images/WizardTutorialDisplay.png?raw=true" alt="display" width="600"/>
 
-### Page 3 - Define the agents and geometries to send 
-#### Species to be sent to Unity
-_Select the agent species to be sent to Unity at each simulation step. To be more precise, at each simulation step, the position of each agent of these species is sent to Unity. You can filter the list of agents to be sent, to ensure that only non-overlapping agents and those too far from the player are sent._
+### Page 3 - Define the agents and Unity properties for the geometries to send 
+#### General information
 
-In this tutorial, we will only send mobile **people** agents (only check this species). 
+An important step is to describe how the entities (agents, geometries) will be sent to Unity, in particular how they will be represented in Unity and how the player will be able to interact with them. In the same way as for "aspects" in GAMA, it will be possible to define sets of properties that can then be assigned to agent species: for each agent species, you will be able to choose a way of sending it to Unity.
 
-<img src="https://github.com/project-SIMPLE/gaml.extension.unity/blob/main/images/WizardTutorialAgents.png?raw=true" alt="agents" width="600"/>
+Regarding the representation of entities, the tool allows them to be represented in 2 different ways: by their geometry (with optional 3D extrusion) and by a prefab already defined in Unity.
+  
+For interactions, it is possible to define whether the entity will have a physical existence in the world (collider), whether the player will be able to interact with it and how he or she will be able to interact: interaction by ray or possibility of catching the entity. Finally, it is possible to define whether Unity will send GAMA information on the entity's location (for example, if the player moves it).
 
-### Page 4 - Define the information background geometries  
-#### Species to be sent to Unity as static geometries
-_Select the agent species to be sent to Unity as static geometries (sent only once at the start of the game). For each species to be sent, it is possible to define whether these geometries will have a collider, will be 3D or not, will be selectable (i.e. the possibility of defining an interaction with them), the buffer around the geometry, the height of the geometry (only for 3D geometries), a "Tag" to identify the current type of geometries in Unity, and finally a color used to display them in Unity._ 
+#### Definition of the building unity properties 
+In this tutorial, we want to send all building geometries to Unity without interaction. We therefore add a new property for this purpose.
+We have for that to fill the part _Defining a Unity property_: in the _name_ field, write "building". As we don't want to interact with the buildings, leave all _Interaction_ checkbox unchecked. For _Aspect_, as we want to represent building geometries and not use a prefab, leave _has a prefab_ unchecked. We want to give them a height of 10m and show them in black. So we need to fill the _height_ field with "10.0" and the _color_ field with "black". Click then on the button "Add/Update".
 
-In this tutorial, we'll send two static geometries:
-*  the **building** species, with **no collider**, in **3D**, **non-selectable**, with a **buffer of 0.0**, a **height of 10m**, **no tag**, and **#black** color.
-* the **road **species with a **collider**, in **3D**, **selectable**, a **buffer of 2.0**, a **height of 1m**, for the **tag "intractable"**, and **#gray** color.
+<img src="https://github.com/project-SIMPLE/gaml.extension.unity/blob/main/images/WizardTutorialBuildingUP.png?raw=true" alt="buildingUP" width="600"/>
 
-<img src="https://github.com/project-SIMPLE/gaml.extension.unity/blob/main/images/WizardTutorialGeometries.png?raw=true" alt="geometries" width="600"/>
+
+#### Definition of the road unity properties 
+In this tutorial, we want to send all road geometries to Unity with the possibility to interact with them (to let the player close roads by selecting them through the ray interactor). We therefore add a new property for this purpose.
+Similarly as for the building Unity properties, we have for that to fill the part _Defining a Unity property_: in the _name_ field, write "road". We add a tag as well to facilitate the identification of this type of entity in Unity. For that, in the _tag_ field, write "road". As we want to interact with the roads using the ray interaction, in _Interaction_ check the box _has a collider_ and _is interactable_. For _Aspect_, as we want to represent road geometries and not use a prefab, leave _has a prefab_ unchecked. We want to give them a height of 1m and show them in gray. So we need to fill the _height_ field with "1.0" and the _color_ field with "gray". Click then on the button "Add/Update".
+
+#### Definition of the people unity properties 
+In this tutorial, we want to send to send the location of the people agents to Unity without any interaction with them. We therefore add a new property for this purpose.
+In _Defining a Unity property_, write "people" in the _name_ field. As we want no interaction with the people entities, leave all the check box in _Interaction_ unchecked. For _Aspect_, we want to represent people agents using a specific prefab called _Car_, we then have to check _has a prefab_. In _Path to the Prefab_, we have to specify the path to the Prefab. For reasons of Unity limitations, this prefab must absolutely be in the Resources directory of the Unity project. In this tutorial, we want to use the _Car_ prefab located in folder "Assets/Resources/Prefabs/Visual Prefabs/City/Vehicles/", we then write in _Path to the Prefab_ "Prefabs/Visual Prefabs/City/Vehicles/Car". We set the scale of the prefab to "30.0", the rotation coefficient to "-1.0", the rotation offset to "-90.0" and the offset along the Y-Axis to "1.1". Click then on the button "Add/Update".
+
+
+<img src="https://github.com/project-SIMPLE/gaml.extension.unity/blob/main/images/WizardTutoriaPeopleUP.png?raw=true" alt="peopleUP" width="600"/>
+
+### Page 4 - Define the species of agents to send to unity  
+This page lets you specify which agent species to send with which propriety. It also allows you to specify for each species whether agents will be sent only once at initialization (static) or at each time step under certain conditions. 
+
+In the case of this tutorial, we want to send roads and buildings only at initiation, and people agents at each time step. We therefore need to check these 3 species. 
+* For buildings, we want to use the "building" property and check the "Static" checkbox. 
+* For roads, we want to use the "road" property, adding a 2m buffer around the roads to represent them as surfaces rather than lines. To do this, we need to fill the _buffer_ field with "2.0". Finally, as with buildings, we only want to send these roads at initialization, so we need to check the "Static" checkbox. 
+* Finally, for people agents, we want to use the "people" properties. As we want to send them at every time step, we can leave the "Static" checkbox unchecked and leave the default value in the _when_ field (send agent list at every time step).
+
+<img src="https://github.com/project-SIMPLE/gaml.extension.unity/blob/main/images/WizardTutorialGeomToSend.png?raw=true" alt="geometries" width="600"/>
 
 
 ### Page 5 - Define the information about the player
@@ -79,7 +98,7 @@ In this tutorial, we'll set it to **1** to limit the number of players to one.
 #### Init location of the players
 _Sets the initial location of the players._ 
 
-In this example, we'll set it to **{1000,1000}**.
+In this example, we'll set it to **{1000,1000, 100}**.
 
 #### Perception radius of player agent
 _If this option is greater than 0.0, it filters the agents to be sent to Unity, sending only those agents that are at a distance less than or equal to the perception radius._ 
