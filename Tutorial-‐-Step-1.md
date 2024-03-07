@@ -9,7 +9,7 @@ Create a new GAMA project, then copy inside in this project the folders "models"
 ## Generation of the VR model
 Open the "Traffic and Pollution.gaml" model in the editor, then, select in the "Unity VR" menu "Model to VR". A Wizard should open. :warning: The "Unity VR" menu only appears if you have the mouse cursor in the text editor of the model. 
 
-<img src="https://github.com/project-SIMPLE/gaml.extension.unity/blob/main/images/MenuVR.png?raw=true" alt="MenuVR" width="800"/>
+<img src="https://github.com/project-SIMPLE/gaml.extension.unity/blob/2024-06/images/MenuVR.png?raw=true" alt="MenuVR" width="800"/>
 
 ### Page 1 - Define the general information to define the VR experiment
 #### Minimum duration of a cycle (in s)  
@@ -24,8 +24,7 @@ _Name of the experiment, which will be extended to include a VR version._
 
 In this tutorial, we will extend the only experiment defined: **traffic**.
 
-<img src="https://github.com/project-SIMPLE/gaml.extension.unity/blob/main/images/WizardTutorialExperiment.png?raw=true" alt="experiment" width="600"/>
-
+<img src="https://github.com/project-SIMPLE/gaml.extension.unity/blob/2024-06/images/WizardTutorialExperiment.png?raw=true" alt="experiment" width="600"/>
 
 ### Page 2 - Define the information about the display
 #### Main display
@@ -39,7 +38,7 @@ _Displays that will not be displayed in the experiment._
 In this tutorial, we don't want to have the `carte` display, so it **must be checked**.  
 
 
-<img src="https://github.com/project-SIMPLE/gaml.extension.unity/blob/main/images/WizardTutorialDisplay.png?raw=true" alt="display" width="600"/>
+<img src="https://github.com/project-SIMPLE/gaml.extension.unity/blob/2024-06/images/WizardTutorialDisplay.png?raw=true" alt="display" width="600"/>
 
 ### Page 3 - Define the agents and Unity properties for the geometries to send 
 #### General information
@@ -54,19 +53,22 @@ For interactions, it is possible to define whether the entity will have a physic
 In this tutorial, we want to send all building geometries to Unity without interaction. We therefore add a new property for this purpose.
 We have for that to fill the part _Defining a Unity property_: in the _name_ field, write "building". As we don't want to interact with the buildings, leave all _Interaction_ checkbox unchecked. For _Aspect_, as we want to represent building geometries and not use a prefab, leave _has a prefab_ unchecked. We want to give them a height of 10m and show them in black. So we need to fill the _height_ field with "10.0" and the _color_ field with "black". Click then on the button "Add/Update".
 
-<img src="https://github.com/project-SIMPLE/gaml.extension.unity/blob/main/images/WizardTutorialBuildingUP.png?raw=true" alt="buildingUP" width="600"/>
+<img src="https://github.com/project-SIMPLE/gaml.extension.unity/blob/2024-06/images/WizardTutorialBuildingUP.png?raw=true" alt="buildingUP" width="600"/>
 
 
 #### Definition of the road unity properties 
 In this tutorial, we want to send all road geometries to Unity with the possibility to interact with them (to let the player close roads by selecting them through the ray interactor). We therefore add a new property for this purpose.
 Similarly as for the building Unity properties, we have for that to fill the part _Defining a Unity property_: in the _name_ field, write "road". We add a tag as well to facilitate the identification of this type of entity in Unity. For that, in the _tag_ field, write "road". As we want to interact with the roads using the ray interaction, in _Interaction_ check the box _has a collider_ and _is interactable_. For _Aspect_, as we want to represent road geometries and not use a prefab, leave _has a prefab_ unchecked. We want to give them a height of 1m and show them in gray. So we need to fill the _height_ field with "1.0" and the _color_ field with "gray". Click then on the button "Add/Update".
 
+
+<img src="https://github.com/project-SIMPLE/gaml.extension.unity/blob/2024-06/images/WizardTutoriaRoadUP.png?raw=true" alt="peopleUP" width="600"/>
+
 #### Definition of the people unity properties 
 In this tutorial, we want to send to send the location of the people agents to Unity without any interaction with them. We therefore add a new property for this purpose.
 In _Defining a Unity property_, write "people" in the _name_ field. As we want no interaction with the people entities, leave all the check box in _Interaction_ unchecked. For _Aspect_, we want to represent people agents using a specific prefab called _Car_, we then have to check _has a prefab_. In _Path to the Prefab_, we have to specify the path to the Prefab. For reasons of Unity limitations, this prefab must absolutely be in the Resources directory of the Unity project. In this tutorial, we want to use the _Car_ prefab located in folder "Assets/Resources/Prefabs/Visual Prefabs/City/Vehicles/", we then write in _Path to the Prefab_ "Prefabs/Visual Prefabs/City/Vehicles/Car". We set the scale of the prefab to "30.0", the rotation coefficient to "-1.0", the rotation offset to "-90.0" and the offset along the Y-Axis to "1.1". Click then on the button "Add/Update".
 
 
-<img src="https://github.com/project-SIMPLE/gaml.extension.unity/blob/main/images/WizardTutoriaPeopleUP.png?raw=true" alt="peopleUP" width="600"/>
+<img src="https://github.com/project-SIMPLE/gaml.extension.unity/blob/2024-06/images/WizardTutoriaPeopleUP.png?raw=true" alt="peopleUP" width="600"/>
 
 ### Page 4 - Define the species of agents to send to unity  
 This page lets you specify which agent species to send with which propriety. It also allows you to specify for each species whether agents will be sent only once at initialization (static) or at each time step under certain conditions. 
@@ -76,7 +78,7 @@ In the case of this tutorial, we want to send roads and buildings only at initia
 * For roads, we want to use the "road" property, adding a 2m buffer around the roads to represent them as surfaces rather than lines. To do this, we need to fill the _buffer_ field with "2.0". Finally, as with buildings, we only want to send these roads at initialization, so we need to check the "Static" checkbox. 
 * Finally, for people agents, we want to use the "people" properties. As we want to send them at every time step, we can leave the "Static" checkbox unchecked and leave the default value in the _when_ field (send agent list at every time step).
 
-<img src="https://github.com/project-SIMPLE/gaml.extension.unity/blob/main/images/WizardTutorialGeomToSend.png?raw=true" alt="geometries" width="600"/>
+<img src="https://github.com/project-SIMPLE/gaml.extension.unity/blob/2024-06/images/WizardTutorialGeomToSend.png?raw=true" alt="geometries" width="600"/>
 
 
 ### Page 5 - Define the information about the player
@@ -120,9 +122,9 @@ _Player display color in GAMA._
 
 In this tutorial, we'll set it to **#red**. 
 
-<img src="https://github.com/project-SIMPLE/gaml.extension.unity/blob/main/images/WizardTutorialPlayer.png?raw=true" alt="player" width="600"/>
+<img src="https://github.com/project-SIMPLE/gaml.extension.unity/blob/2024-06/images/WizardTutorialPlayer.png?raw=true" alt="player" width="600"/>
 
 ### Finalizing
 You can then click on finish to generate a new file: "traffic_model_VR.gaml", which will be used to launch the VR version of the model (experiment vr_xp). If the experiment does not appear, simply close the file and reopen it for GAMA to validate the file. 
 
-<img src="https://github.com/project-SIMPLE/gaml.extension.unity/blob/main/images/ModelCreated.png?raw=true" alt="ModelCreated" width="600"/>
+<img src="https://github.com/project-SIMPLE/gaml.extension.unity/blob/2024-06/images/ModelCreated.png?raw=true" alt="ModelCreated" width="600"/>
