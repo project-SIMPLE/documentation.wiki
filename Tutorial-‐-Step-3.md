@@ -1,4 +1,4 @@
-# Adding Interactions
+# Step 3: Adding Interactions
 
 ## Objectives
 The aim here is to enable simple interactions from the VR headset. In particular, we want to be able to block roads by selecting them with the interaction ray. We'll then look at other types of interaction, with the example of using a button on one of the controllers to change the brightness. 
