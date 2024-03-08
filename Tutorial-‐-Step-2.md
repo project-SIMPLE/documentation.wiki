@@ -1,4 +1,4 @@
-# Creation of the Unity basic game
+# Step 2: Creation of the Unity basic game
 
 ## Creation and setting of the project
 To start the creation of the Unity game, a first step consists in cloning or just downloading the [Simple template Unity, branch 2024-06](https://github.com/project-SIMPLE/simple.template.unity/tree/2024-06) and add it in the Unity Hub. You can then open it.  
