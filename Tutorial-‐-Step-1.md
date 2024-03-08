@@ -1,4 +1,4 @@
-# Step 1: generation of the GAMA VR model
+# Step 1: Generation of the GAMA VR model
 
 ## Creation of the project
 
