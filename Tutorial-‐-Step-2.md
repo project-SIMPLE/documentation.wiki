@@ -5,7 +5,7 @@ To start the creation of the Unity game, a first step consists in cloning or jus
 
 <img src="https://github.com/project-SIMPLE/simple.template.unity/blob/2024-06/ReadmeRes/download.png?raw=true" alt="Download" width="800"/>
 
-This project includes 3 important scenes (Assets/Scenes folder): The "Start Up" menu, which is the scene launched at the start of the game; the "IP Menu", which lets you configure the IP of the computer running GAMA or the middleware; and the "Main Scene" in the Demo folder. In this tutorial, we will only modify the latter scene. 
+This project includes 3 important scenes (Assets/Scenes folder): The "Start Up" menu, which is the scene launched at the start of the game; the "IP Menu", which lets you configure the IP of the computer running GAMA or the middleware; and the "Main Scene" in the Demo folder. In this tutorial, we will only modify the Main scene (be sure to open this scene from Assets/Scenes/Demo Scenes/Main Scene). 
 
 
 <img src="https://github.com/project-SIMPLE/simple.template.unity/blob/2024-06/ReadmeRes/TutorialScene.png?raw=true" alt="TutorialScene" width="1000"/>
