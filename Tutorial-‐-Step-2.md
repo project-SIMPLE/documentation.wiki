@@ -25,26 +25,23 @@ In this tutorial, we will just add a new tag called "road" for the road agents.
 
 
 ## SkyViewPlayer
-In this tutorial, we'll be using the a game object to represent the player, which allows the player to move horizontally with the right joystick and vertically with the left. The first thing we'll do is define the player's initial vertical location. To do this, inspect the "XR Origin (XR Rig)" game object inside the "SkyViewPlayer" game object and change the position Y value to 200 and in "Move Vertical" the "Max Y" field to 300. We'll also change the movement speed to make it faster: set the "Move Vertical" script speed to 10 and the "Move Horizontal" script speed to 20 and the rotation speed to 10. 
+In this tutorial, we'll be using the a game object to represent the player, which allows the player to move horizontally with the right joystick and vertically with the left. We will use the default value for this game object except for the movement speed. We will change  the movement speed to make it faster. To do this, inspect the "XR Origin (XR Rig)" game object inside the "SkyViewPlayer" game object and set the "Move Vertical" script speed to 10 and the "Move Horizontal" script speed to 20 and the rotation speed to 10. 
 
 <img src="https://github.com/project-SIMPLE/simple.template.unity/blob/2024-06/ReadmeRes/SkyViewPlayer.png?raw=true" alt="SkyViewPlayer" width="1000"/>
 
 ## Test of the model
-The model can be launched in different ways: from a headset/directly from unity in play mode - with/without middleware. The middleware makes it possible to manage multiple connections and in particular multi-player game. However, its use requires launching third-party software (middleware). As the objective of this tutorial is to launch a game with a single player, we will just use the direct connection to GAMA. 
+The model can be launched in different ways: from a headset/directly from unity in play mode - with/without middleware. The middleware makes it possible to better manage the connections between GAMA and Unity and is mandatory in the context of a multi-player game. It is thus recommended to use it.
 
 We will see in the following two ways to launch the game: from Unity in play mode; from a VR headset. In all cases it will be necessary to launch the simulation from GAMA before, i.e. start the "vr_xp" experiment of model "traffic_model-VR.gaml". 
 
-### Without the headset (debug mode) and Without the middleware
-Inspect the "Managers/Connection Manager" from the "Main Scene" and check the box "Desktop Mode".
-
-
-<img src="https://github.com/project-SIMPLE/simple.template.unity/blob/2024-06/ReadmeRes/ConnectionManager.png?raw=true" alt="ConnectionManager" width="1000"/>
-
+### Without the headset 
 
 You can now push on the "Play" button of Unity. 
 
+<img src="https://github.com/project-SIMPLE/simple.template.unity/blob/2024-06/ReadmeRes/ConnectionManager.png?raw=true" alt="ConnectionManager" width="1000"/>
+
 ### With the headset and Without the middleware
-Inspect the "Managers/Connection Manager" from the "Main Scene" and uncheck the box "Desktop Mode".
+Inspect the "Managers/Connection Manager" from the "Main Scene" and in the "Default IP" field, set the IP of the PC running GAMA (to replace of "localhost"). Note that to work, the headset and the PC have to use the same WiFi network. 
 
 Open the 3 Scenes (Startup Menu, IP Menu and Main Scene) and connect the headset to the computer (and authorize the connection).
 In the File Menu, choose "Build Setting". In this panel, select "Android" then click on "Switch platform". In the "Scene in Build" panel, be sure to have the three Scene (first, Startup Scene, then IP Menu and at last, Main Scene). Then, click on Build and Run.   
