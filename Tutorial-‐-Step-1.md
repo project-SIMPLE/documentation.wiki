@@ -131,3 +131,6 @@ In this tutorial, we'll set it to **#red**.
 You can then click on finish to generate a new file: "traffic_model_VR.gaml", which will be used to launch the VR version of the model (experiment vr_xp). If the experiment does not appear, refresh the folder (right click on the folder, then "refresh"). 
 
 <img src="https://github.com/project-SIMPLE/gaml.extension.unity/blob/2024-06/images/ModelCreated.png?raw=true" alt="ModelCreated" width="600"/>
+
+
+You can now proceed to [Step 2](https://github.com/project-SIMPLE/documentation/wiki/Tutorial-%E2%80%90-Step-2)
