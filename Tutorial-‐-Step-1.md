@@ -3,8 +3,11 @@
 ## Creation of the project
 
 
-
 Create a new GAMA project, then copy inside in this project the folders "models" and "includes" from "Toy Models/Traffic" of the model library. In the "model" folder, delete all the models except "Traffic and Pollution.gaml".
+To make the test easier later, set "fullscreen" to false in the "carte" display of the "traffic" experiment.
+
+<img src="https://github.com/project-SIMPLE/gaml.extension.unity/blob/2024-06/images/Fullscreen to false.png?raw=true" alt="Fullscreen to false" width="800"/>
+
 
 ## Generation of the VR model
 Open the "Traffic and Pollution.gaml" model in the editor, then, select in the "Unity VR" menu "Model to VR". A Wizard should open. :warning: The "Unity VR" menu only appears if you have the mouse cursor in the text editor of the model. 
