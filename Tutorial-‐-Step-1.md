@@ -51,7 +51,7 @@ For interactions, it is possible to define whether the entity will have a physic
 
 #### Definition of the building unity properties 
 In this tutorial, we want to send all building geometries to Unity without interaction. We therefore add a new property for this purpose.
-We have for that to fill the part _Defining a Unity property_: in the _name_ field, write "building". As we don't want to interact with the buildings, leave all _Interaction_ checkbox unchecked. For _Aspect_, as we want to represent building geometries and not use a prefab, leave _has a prefab_ unchecked. We want to give them a height of 10m and show them in black. So we need to fill the _height_ field with "10.0" and the _color_ field with "black". Click then on the button "Add/Update".
+We have for that to fill the part _Defining a Unity property_: in the _name_ field, write "building". As we don't want to interact with the buildings, leave all _Interaction_ checkbox unchecked. For _Aspect_, as we want to represent building geometries and not use a prefab, leave _has a prefab_ unchecked. We want to give them a height of 10m and show them in black. So we need to fill the _height_ field with "10.0" and the _color_ field with "black". We will not use a particular material for these agents, so we let the _material_ field empty. Click then on the button "Add/Update".
 
 <img src="https://github.com/project-SIMPLE/gaml.extension.unity/blob/2024-06/images/WizardTutorialBuildingUP.png?raw=true" alt="buildingUP" width="800"/>
 
@@ -125,6 +125,6 @@ In this tutorial, we'll set it to **#red**.
 <img src="https://github.com/project-SIMPLE/gaml.extension.unity/blob/2024-06/images/WizardTutorialPlayer.png?raw=true" alt="player" width="800"/>
 
 ### Finalizing
-You can then click on finish to generate a new file: "traffic_model_VR.gaml", which will be used to launch the VR version of the model (experiment vr_xp). If the experiment does not appear, simply close the file and reopen it for GAMA to validate the file. 
+You can then click on finish to generate a new file: "traffic_model_VR.gaml", which will be used to launch the VR version of the model (experiment vr_xp). If the experiment does not appear, refresh the folder (right click on the folder, then "refresh"). 
 
 <img src="https://github.com/project-SIMPLE/gaml.extension.unity/blob/2024-06/images/ModelCreated.png?raw=true" alt="ModelCreated" width="600"/>
