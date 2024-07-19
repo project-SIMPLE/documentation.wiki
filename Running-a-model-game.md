@@ -57,7 +57,9 @@ The middleware should turn green and you will see the geometry sent by GAMA in U
 <img src="https://github.com/project-SIMPLE/simple.template.unity/blob/2024-06/ReadmeRes/Resultat - Unity.png?raw=true" alt="Result - Unity" width="1200"/>
 
 ## From a headset 
-Inspect the "Managers/Connection Manager" from the "Main Scene" and in the "Default IP" field, set the IP of the PC running GAMA (to replace of "localhost"). Note that to work, the headset and the PC have to use the same WiFi network. 
+Connecting a headset to GAMA is the same as running Unity with GAMA. The only difference is the need to set the correct IP and build and export the application on the headset.
+
+Go to "Managers/Connection Manager" from the Scene and in the "Default IP" field, set the IP of the PC running GAMA (to replace "localhost"). Note that the headset and the PC must use the same WiFi network to work. 
 
 Open the 3 Scenes (Startup Menu, IP Menu and Main Scene) and connect the headset to the computer (and authorize the connection).
 In the File Menu, choose "Build Setting". In this panel, select "Android" then click on "Switch platform". In the "Scene in Build" panel, be sure to have the three Scene (first, Startup Scene, then IP Menu and at last, Main Scene). Then, click on Build and Run.   
