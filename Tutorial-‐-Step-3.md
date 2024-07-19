@@ -139,10 +139,8 @@ To be able to use this action, we added a SerializedField in the SimulationManag
 ```
 And in the Game Manager, we drag and drop the MainButton action to this field. Then, in the update function (that is activated at each frame),in order to trigger the TriggerMainButton when the main button is pushed we added:
 ```
- if (primaryRightHandButton != null && primaryRightHandButton.action.triggered)
-        {
-            TriggerMainButton();
-        }
+ if (primaryRightHandButton != null && primaryRightHandButton.action.triggered) {
+       TriggerMainButton();
+ }
 ```
-
-In the default exemple the function TriggerMainButton just just change the intensity of the light. 
+Note that what happens when the main button is triggered can be defined using the "TriggerMainButton" method in the SimulationManagerInteraction class. 
