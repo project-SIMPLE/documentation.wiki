@@ -42,7 +42,7 @@ Finally, we will modify the "carte" display to be able to see the change for the
 <img src="https://github.com/project-SIMPLE/simple.template.unity/blob/2024-06/ReadmeRes/TutorialGAMADisplay.png?raw=true" alt="TutorialGAMADisplay" width="800"/>
 
 
-#### traffic_model-VR.gaml
+#### Traffic and Pollution-VR.gaml
 We're going to add an action to block a specific road (based on its name) in the Unity Linker species. In order to make a direct link between roads and their names, we've defined a map called "roads" that allows you to obtain the right road directly from a road name. This action will be called directly from Unity. If the route is not null, if the route is already blocked, the action will unblock it, and block it otherwise. 
 
 
@@ -73,15 +73,61 @@ Inspect "GodViewPlayer/XR Origin (XR Rig)/Camera Offset/Right Controller/Ray Int
 <img src="https://github.com/project-SIMPLE/simple.template.unity/blob/2024-06/ReadmeRes/TutorialRayInteractor.png?raw=true" alt="TutorialRayInteractor" width="800"/>
 
 The second step is to specify what will happen when the player points the ray at a route and selects it.
-Open the script Assets/Gama Provider/SimulationManager. In this script, 3 functions control the XR-interaction: HoverEnterInteraction, HoverExitInteraction and SelectInteraction. 
+Open the script Assets/Gama Provider/SimulationManagerInteraction. In this script, 3 functions control the XR-interaction: HoverEnterInteraction, HoverExitInteraction and SelectInteraction. 
 
-HoverEnterInteraction specifies what happens when the player passes over an object that can be interacted with. In the example given by default in the code, the object changes color to blue. We modify the code to just take into object with the tag "road".
+HoverEnterInteraction specifies what happens when the player passes over an object that can be interacted with. In the tutorial we want to change the color to blue when the ray passes over a road. So if the object the ray is hovering over has the tag "road", change its color to blue. 
 
-HoverExitInteraction specifies what happens when the player is no longer in contact with an object that can be interacted with. In the example given by default in the code, the object changes color and reverts to gray if not selected, or red otherwise.  We modify the code to just take into object with the tag "road".
+```
+   //Defines what happens when a ray passes over an object 
+    protected override void HoverEnterInteraction(HoverExitEventArgs ev)
+    {
+        GameObject obj = ev.interactableObject.transform.gameObject;
+        if (obj.tag.Equals("road"))
+            ChangeColor(obj, Color.blue);
+    }
+```
 
-SelectInteraction specifies what happens when the player selects an object (by default using the controller's second trigger - the white button along the handle). In the default example, if it's an object with the "interactable" tag, Unity triggers a GAMA action ("update_hotspot") which takes the name of the selected object as an argument and change the color of the object to red. Note that to prevent the player from pressing several times on the object too quickly, a timer is used to prevent a second action before "timeWithoutInteraction" seconds (set to 1s by default). For our tutorial, we'll just modify the name of the action to be called: instead of "update_hotspot", we'll call the "block_road" action we've just defined in the unity Linker (GAMA model) and we will consider only the tag "road". 
+HoverExitInteraction specifies what happens when the player is no longer in contact with an object that can be interacted with. In the tutorial, the object if its tag is "road" changes color and reverts to gray if not selected, or red otherwise.  
 
+```
+   //Defines what happens when a ray passes not anymore over an object 
+    protected override void HoverExitInteraction(HoverExitEventArgs ev)
+    {
+        GameObject obj = ev.interactableObject.transform.gameObject;
+        if (obj.tag.Equals("road"))
+        {
+            bool isSelected = SelectedObjects.Contains(obj);
+            ChangeColor(obj, isSelected ? Color.red : Color.gray);
+        }
+    }
+```
 
+SelectInteraction specifies what happens when the player selects an object (by default using the controller's second trigger - the white button along the handle). In the tutorial, if it's an object with the "road" tag, Unity will trigger the GAMA action "block_road" which takes the name of the selected object as an argument and change the color of the object to red. Note that to prevent the player from pressing several times on the object too quickly, a timer is used to prevent a second action before "timeWithoutInteraction" seconds (set to 1s by default). 
+
+```
+//Defines what happens when a object is selected
+    protected override void SelectInteraction(SelectEnterEventArgs ev)
+    {
+        if (remainingTime <= 0.0)
+        {
+            GameObject obj = ev.interactableObject.transform.gameObject;
+            if (("road").Equals(obj.tag))
+            {
+                Dictionary<string, string> args = new Dictionary<string, string> {
+                         {"id", obj.name }
+                    };
+                ConnectionManager.Instance.SendExecutableAsk("block_road", args);
+                bool newSelection = !SelectedObjects.Contains(obj);
+                if (newSelection)
+                    SelectedObjects.Add(obj);
+                else
+                    SelectedObjects.Remove(obj);
+                ChangeColor(obj, newSelection ? Color.red : Color.gray);
+                remainingTime = timeWithoutInteraction;
+            }
+        }
+    }
+```
 <img src="https://github.com/project-SIMPLE/simple.template.unity/blob/2024-06/ReadmeRes/TutorialSelectInteraction.png?raw=true" alt="TutorialSelectInteraction" width="800"/>
 
 ### Other types of interactions 
