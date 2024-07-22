@@ -15,6 +15,7 @@ The Unity package includes a set of prefabs that make it easy to build a virtual
 
 The GAMA plugin and Unity template include code examples to link GAMA and Unity, as well as 2 demos showing complete examples of virtual universes.
 
+The documentation concerning the running of models can be found [here](https://github.com/project-SIMPLE/documentation/wiki/Running-a-model-game).
 ## Code Example models
 7 code examples are provided to illustrate the use of different functions: 
 * Send Receive Messages.gaml: shows how to send and receive a message from Unity. This model works with the "Assets/Scenes/Code Example/Send Receive Message" scene in the Unity template.
