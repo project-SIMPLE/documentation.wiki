@@ -24,14 +24,17 @@ The middleware will open a new page ([http://localhost:8000](http://localhost:80
 You should then get this page:
 <img src="https://github.com/project-SIMPLE/simple.template.unity/blob/2024-06/ReadmeRes/Middleware - start.png?raw=true" alt="Middleware - start" width="1200"/>
 
-2. Run GAMA
+**2. Run GAMA**
+
 This step can be done before step 1. In this case, the middleware is connected directly to GAMA and you can proceed to step 4.
 
-3. Connect GAMA to the middleware
+**3. Connect GAMA to the middleware**
+
 On the middleware web page, click on "Try Connection". GAMA should after be connected (appearing in green).
 <img src="https://github.com/project-SIMPLE/simple.template.unity/blob/2024-06/ReadmeRes/Middleware - GAMA connected.png?raw=true" alt="Middleware - GAMA connected" width="1200"/>
 
-4. Launch the experiment
+**4. Launch the experiment**
+
 In GAMA, runs the experiment integrating the connection with Unity. As an example, we will run the experiment "vr_xp" of the model provided with GAMA's Unity plugin: "Plugin models/LinkToUnity/Models/Code Examples/Send Static data.gaml"
 
 <img src="https://github.com/project-SIMPLE/simple.template.unity/blob/2024-06/ReadmeRes/GAMA - run xp.png?raw=true" alt="GAMA - run xp" width="1200"/>
@@ -39,13 +42,15 @@ In GAMA, runs the experiment integrating the connection with Unity. As an exampl
 On the middleware web page, you should be able to see the status of the experiment in orange ("simulation paused")
 <img src="https://github.com/project-SIMPLE/simple.template.unity/blob/2024-06/ReadmeRes/Middleware - xp ok.png?raw=true" alt="Middleware - xp ok" width="1200"/>
 
-5. Push on the Unity Play button
+** 5. Push on the Unity Play button **
+
 Open the Scene that you want to run (it has to contain a Connection Manager and a Game manager). For example, in linked to the model "Send Static data.gaml" we will open in the "UnityVRTemplate" the Scene "Scenes/Code Examples/Receive Static Data". Then, clicks on the Play button.
  
 <img src="https://github.com/project-SIMPLE/simple.template.unity/blob/2024-06/ReadmeRes/Unity - Play.png?raw=true" alt="Unity - Play" width="1200"/>
 
 
-6. Add the player
+** 6. Add the player **
+
 On the middleware web page, you should see the player trying to connect to the middleware in orange. Click the Add button to add it.
 
 <img src="https://github.com/project-SIMPLE/simple.template.unity/blob/2024-06/ReadmeRes/Middleware - player.png?raw=true" alt="Middleware - player" width="1200"/>
