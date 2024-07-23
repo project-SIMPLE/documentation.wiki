@@ -42,14 +42,14 @@ In GAMA, runs the experiment integrating the connection with Unity. As an exampl
 On the middleware web page, you should be able to see the status of the experiment in orange ("simulation paused")
 <img src="https://github.com/project-SIMPLE/simple.template.unity/blob/2024-06/ReadmeRes/Middleware - xp ok.png?raw=true" alt="Middleware - xp ok" width="1200"/>
 
-** 5. Push on the Unity Play button **
+**5. Push on the Unity Play button**
 
 Open the Scene that you want to run (it has to contain a Connection Manager and a Game manager). For example, in linked to the model "Send Static data.gaml" we will open in the "UnityVRTemplate" the Scene "Scenes/Code Examples/Receive Static Data". Then, clicks on the Play button.
  
 <img src="https://github.com/project-SIMPLE/simple.template.unity/blob/2024-06/ReadmeRes/Unity - Play.png?raw=true" alt="Unity - Play" width="1200"/>
 
 
-** 6. Add the player **
+**6. Add the player**
 
 On the middleware web page, you should see the player trying to connect to the middleware in orange. Click the Add button to add it.
 
