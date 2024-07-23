@@ -128,7 +128,7 @@ In this tutorial, we'll set it to **#red**.
 <img src="https://github.com/project-SIMPLE/gaml.extension.unity/blob/2024-06/images/WizardTutorialPlayer.png?raw=true" alt="player" width="800"/>
 
 ### Finalizing
-You can then click on finish to generate a new file: "traffic_model_VR.gaml", which will be used to launch the VR version of the model (experiment vr_xp). If the experiment does not appear, refresh the folder (right click on the folder, then "refresh"). 
+You can then click on finish to generate a new file: "traffic_model_VR.gaml", which will be used to launch the VR version of the model (experiment vr_xp). If the file does not appear, refresh the folder (right click on the folder, then "refresh"). 
 
 <img src="https://github.com/project-SIMPLE/gaml.extension.unity/blob/2024-06/images/ModelCreated.png?raw=true" alt="ModelCreated" width="600"/>
 
