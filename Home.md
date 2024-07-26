@@ -17,7 +17,7 @@ The GAMA plugin and Unity template include code examples to link GAMA and Unity,
 
 The documentation concerning the running of models can be found [here](https://github.com/project-SIMPLE/documentation/wiki/Running-a-model-game).
 ## Code Example models
-7 code examples are provided to illustrate the use of different functions: 
+8 code examples are provided to illustrate the use of different functions: 
 * Send Receive Messages.gaml: shows how to send and receive a message from Unity. This model works with the "Assets/Scenes/Code Example/Send Receive Message" scene in the Unity template.
 * Send Static data.gaml: Shows how to send static geometries/agents to Unity, i.e. agents/geometries that are only sent on initialization and not updated afterwards. This model works with the "Assets/Scenes/Code Example/Receive Static Data" scene in the Unity model.
 * Send Dynamic data.gaml: Shows how to dynamically send geometries/agents to Unity, i.e. whose location/geometry is sent back to Unity at each time step. This model works with the "Assets/Scenes/Code Example/Receive Dynamic Data" scene in the Unity model.
@@ -25,6 +25,7 @@ The documentation concerning the running of models can be found [here](https://g
 * Limit Player Movement.gaml: Show how to limit the player movement in Unity: enable/disable the player movement, building invisible walls, defining a specific teleportation area. It works with the Scene "Assets/Scenes/Code Example/Limit Player Movement" from the Unity Template
 * Send DEM.gaml: Show how to send a grid/matrix to Unity and modify it on the fly. It works with the Scene "Assets/Scenes/Code Example/Receive DEM Data" from the Unity Template.
 * Send Water data.gaml: Show how to send water data to Unity and modify it on the fly. It works with the Scene "Assets/Scenes/Code Example/Receive Water Data" from the Unity Template.
+* Mutli player game.gaml: Show how to define a simple multi-player game, with interactions between the players, in Unity. It works with the Scene "Assets/Scenes/Code Example/Multi-player" from the Unity Template. 
  
 
 ## Demo models
